@@ -1,9 +1,9 @@
 {
 	"core": {
 		"origin": "https://github.com/KnowBoss/nosedive-core.git",
-		"commit": "e8d056a5eb21db5038632acbc2406a42ed0a1b9c",
-		"id": "dec9fe6e-a588-5235-a626-af36e61b0084",
-		"version": "2026.11.25-1795565722725"
+		"commit": "c240c355dd56146b8edd258239b6cc6108b00220",
+		"id": "524cc9e9-d6e7-50a6-9f32-9d541531231d",
+		"version": "2026.11.30-1796059809108"
 	},
 	"tests": {
 		"nosedive-core": "passed"
