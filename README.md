@@ -1,6 +1,6 @@
 # nosedive
 
-Turns a plain notes repo into a bridge: one repo that holds the plan and the knowledge base, and the commands that work on them.
+Turns a plain notes repo into a hero: one repo that holds the plan and the knowledge base, and the commands that work on them.
 
 ## Install
 
