@@ -5,7 +5,8 @@
 // Usage: node scripts/bundle.mjs [--core <git url or path>] [--commit <ref>] (--capes <json file> | --no-capes) [--accept-test-failures] [--no-commit]
 // --capes names a JSON array of { name, origin, private }: the cape repo's name, a URL git can clone, and whether it is private. --no-capes tests none, for a look at core alone; verify refuses to publish such a bundle.
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -66,6 +67,14 @@ const dist = join(repo, "dist");
 rmSync(dist, { recursive: true, force: true });
 cpSync(join(coreDir, "dist"), dist, { recursive: true });
 
+// Each public cape that passed ships as a repo doc pinned where it passed, so a user wears it by name with nothing registered and gets
+// what was tested with this core (packaged-capes, packaged-cape-pin). Private capes are tested, never shipped.
+const reposDir = join(repo, "repos");
+rmSync(reposDir, { recursive: true, force: true });
+const packaged = (capeTests ?? []).filter((each) => !each.private && each.result === "passed");
+if (packaged.length > 0) mkdirSync(reposDir);
+for (const cape of packaged) writeFileSync(join(reposDir, `${repoDocId(cape.name)}.md`), repoDoc(cape));
+
 // Core loads esbuild at run time to build every cape, as none ships, so the package needs the version core built with.
 const lock = JSON.parse(readFileSync(join(coreDir, "package-lock.json"), "utf8"));
 const esbuild = lock.packages["node_modules/esbuild"]?.version;
@@ -75,6 +84,9 @@ const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
 pkg.dependencies = { ...pkg.dependencies, esbuild };
 writeFileSync(pkgPath, `${JSON.stringify(pkg, null, "\t")}\n`);
 if (!run("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund"], repo)) fail("updating the lock file failed");
+
+// The packed package, installed as a user would, must wear every packaged cape by name in a fresh hero.
+if (packaged.length > 0) smoke(packaged);
 
 const record = {
 	core: { origin: coreUrl, commit, id: core.id, version: core.version },
@@ -95,7 +107,7 @@ if (args.includes("--no-commit")) {
 	console.log(`\n${summary}, not committed`);
 	process.exit(0);
 }
-if (!run("git", ["add", "--", "dist", "bundle.json", "package.json", "package-lock.json"], repo)) fail("staging the bundle failed");
+if (!run("git", ["add", "-A", "--", "dist", "repos", "bundle.json", "package.json", "package-lock.json"], repo)) fail("staging the bundle failed");
 const failed = [
 	...Object.entries(tests).filter(([, result]) => result === "failed").map(([name]) => name),
 	...capeFailures.map((each) => each.name),
@@ -144,4 +156,38 @@ function testCapes(capes) {
 		else result("passed", commit, configId);
 	}
 	return results;
+}
+
+/** A packaged cape's repo doc id: the same for the same repo name in every bundle, so a hero that registered it once keeps one doc. */
+function repoDocId(name) {
+	const hex = createHash("sha1").update(`nosedive packaged repo ${name}`).digest("hex");
+	// A version 5 uuid, as RFC 9562 lays one out.
+	return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-${((Number.parseInt(hex[16], 16) & 3) | 8).toString(16)}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
+/** A core repo doc for a cape that passed: its name, origin and trunk, and meta.commit, the commit that passed with this core. */
+function repoDoc(cape) {
+	const id = repoDocId(cape.name);
+	return `---\nkind: repo\nid: ${id}\nname: ${cape.name}\ngist: ${JSON.stringify(`The ${cape.name} cape, shipped with this core at the commit tested with it`)}\nmeta:\n  trunk: main\n  commit: ${cape.commit}\n  remotes:\n    origin: ${cape.origin}\n---\n\n# ${cape.name}\n`;
+}
+
+/** Packs the package, installs it in a scratch prefix, seeds a fresh hero with it and attaches each packaged cape there by name alone. */
+function smoke(capes) {
+	step("smoke: the packed package wears each packaged cape by name");
+	const pack = spawnSync("npm", ["pack", "--json", "--pack-destination", work], { cwd: repo, encoding: "utf8", shell: process.platform === "win32" });
+	if (pack.status !== 0) fail(`npm pack failed: ${pack.stderr}`);
+	const [{ filename }] = JSON.parse(pack.stdout);
+	const prefix = join(work, "installed");
+	if (!run("npm", ["install", "--no-audit", "--no-fund", "--prefix", prefix, join(work, filename)], work)) fail("installing the packed package failed");
+	const cli = join(prefix, "node_modules", "nosedive", "dist", "cli.js");
+	const hero = join(work, "smoke-hero");
+	mkdirSync(hero);
+	const env = { NOSEDIVE_USER_DIR: join(work, "user-smoke"), GIT_AUTHOR_NAME: "bundle", GIT_AUTHOR_EMAIL: "bundle@example.invalid", GIT_COMMITTER_NAME: "bundle", GIT_COMMITTER_EMAIL: "bundle@example.invalid" };
+	if (!run("git", ["init", "-q", "-b", "main"], hero)) fail("smoke: git init failed");
+	if (!run(process.execPath, [cli, "seed"], hero, env)) fail("smoke: seeding a fresh hero with the packed package failed");
+	for (const cape of capes) {
+		if (!run(process.execPath, [cli, "pass", "--attach-cape", cape.name], hero, env)) fail(`smoke: the packed package cannot wear ${cape.name} by name; nothing was committed`);
+	}
+	if (readdirSync(join(hero, ".nosedive", "repos")).length !== capes.length) fail("smoke: the hero did not register each packaged cape once");
+	console.log(`bundle: smoke wore ${capes.map((each) => each.name).join(", ")}`);
 }

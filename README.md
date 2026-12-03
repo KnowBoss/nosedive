@@ -46,7 +46,7 @@ A bridge that already wore it keeps it: seed attaches it at the commit its core 
 
 ## What this repo is
 
-It publishes bundles and holds no source of its own. Each bundle is [nosedive-core](https://github.com/KnowBoss/nosedive-core), built at one commit and tested, with [bundle.json](bundle.json) naming that commit and how its tests went. No cape ships in it, but every KnowBoss cape is tested against it before it can publish: `bundle.json` records each cape's commit and result under `capeTests`, and a bundle where any of them did not pass is never published.
+It publishes bundles and holds no source of its own. Each bundle is [nosedive-core](https://github.com/KnowBoss/nosedive-core), built at one commit and tested, with [bundle.json](bundle.json) naming that commit and how its tests went. No cape ships in it, but every KnowBoss cape is tested against it before it can publish: `bundle.json` records each cape's commit and result under `capeTests`, and a bundle where any of them did not pass is never published. Each public cape that passed ships as a repo doc in `repos/`, pinned at the commit that passed, so `nosedive pass --attach-cape <name>` wears it with nothing registered, and by default at exactly that commit. Before committing, the bundle is packed, installed in a scratch prefix, and made to wear every packaged cape by name in a fresh hero.
 
 ## Making a release
 

@@ -2,7 +2,7 @@
 // Checks the committed bundle agrees with bundle.json: core's build is the one recorded, no cape is shipped, every recorded test
 // passed, every cape was tested against this core and passed (capes-gate-publish), and the CLI starts.
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -31,6 +31,18 @@ else {
 		if (cape?.result !== "passed") problems.push(`cape ${name}: ${cape?.result ?? "no result"} against this core`);
 	}
 }
+// repos/ ships exactly the public capes that passed, each pinned at the commit that passed (packaged-capes).
+const reposDir = join(repo, "repos");
+const shipped = existsSync(reposDir) ? readdirSync(reposDir).filter((file) => file.endsWith(".md")).map((file) => readFileSync(join(reposDir, file), "utf8")) : [];
+const field = (text, key) => new RegExp(`^\\s*${key}:\\s*(\\S+)\\s*$`, "m").exec(text)?.[1];
+const wanted = new Map((Array.isArray(record.capeTests) ? record.capeTests : []).filter((cape) => !cape.private && cape.result === "passed").map((cape) => [cape.name, cape.commit]));
+for (const text of shipped) {
+	const name = field(text, "name");
+	if (!wanted.has(name)) problems.push(`repos/ ships ${name}, which bundle.json records as no public cape that passed`);
+	else if (field(text, "commit") !== wanted.get(name)) problems.push(`repos/ pins ${name} at ${field(text, "commit")}, but it passed at ${wanted.get(name)}`);
+	wanted.delete(name);
+}
+for (const name of wanted.keys()) problems.push(`repos/ does not ship ${name}, a public cape that passed`);
 // Run from no repo at all, as a fresh install would be.
 const help = spawnSync(process.execPath, [join(repo, "dist", "cli.js"), "help"], { cwd: tmpdir(), encoding: "utf8" });
 if (help.status !== 0 || !help.stdout.startsWith("Usage: nosedive [--at <target>] <action>")) problems.push(`the CLI does not start: ${help.stderr || help.stdout}`);

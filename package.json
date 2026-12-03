@@ -30,6 +30,7 @@
 	},
 	"files": [
 		"dist",
+		"repos",
 		"bundle.json"
 	],
 	"engines": {
