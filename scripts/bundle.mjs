@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Bundles nosedive for npm: core built at a commit, typechecked and tested, into dist/, with bundle.json naming its source commit; then
-// commits them. No cape is bundled: a hero attaches one from its repo.
-// Usage: node scripts/bundle.mjs [--core <git url or path>] [--commit <ref>] [--accept-test-failures] [--no-commit]
+// commits them. No cape is bundled: a hero attaches one from its repo. Every cape the release must keep working, listed in --capes, is
+// typechecked and tested against the core being bundled, at its trunk's head, and bundle.json records each result (capes-gate-publish).
+// Usage: node scripts/bundle.mjs [--core <git url or path>] [--commit <ref>] (--capes <json file> | --no-capes) [--accept-test-failures] [--no-commit]
+// --capes names a JSON array of { name, origin, private }: the cape repo's name, a URL git can clone, and whether it is private. --no-capes tests none, for a look at core alone; verify refuses to publish such a bundle.
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -14,6 +16,11 @@ const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name
 const coreUrl = option("--core", "https://github.com/KnowBoss/nosedive-core.git");
 const ref = option("--commit", "main");
 const accept = args.includes("--accept-test-failures");
+const capesFile = option("--capes", undefined);
+if (!capesFile && !args.includes("--no-capes")) {
+	console.error("bundle: name the capes to test with --capes <json file>, or pass --no-capes to test none (verify refuses to publish that)");
+	process.exit(1);
+}
 
 const run = (command, argv, cwd, env = {}) =>
 	spawnSync(command, argv, { cwd, stdio: "inherit", shell: process.platform === "win32" && command === "npm", env: { ...process.env, ...env } }).status === 0;
@@ -26,7 +33,8 @@ const step = (text) => console.log(`\nbundle: ${text}`);
 
 const work = mkdtempSync(join(tmpdir(), "nosedive-bundle-"));
 const user = join(work, "user");
-const coreDir = join(work, "core");
+// Capes find core beside them as nosedive-core (their tsconfig paths), so each is cloned next to it.
+const coreDir = join(work, "nosedive-core");
 
 step(`core from ${coreUrl} at ${ref}`);
 if (!run("git", ["clone", "-q", coreUrl, coreDir], work)) fail("cloning core failed");
@@ -47,6 +55,12 @@ if (!run("npm", ["run", "build"], coreDir)) fail("building core failed");
 const core = await import(pathToFileURL(join(coreDir, "dist", "core.js")).href);
 if (core.version.endsWith("-dev")) fail(`core built as ${core.version}, from a checkout that is not clean`);
 
+const capeTests = capesFile ? testCapes(JSON.parse(readFileSync(resolve(capesFile), "utf8"))) : undefined;
+const capeFailures = (capeTests ?? []).filter((each) => each.result !== "passed");
+if (capeFailures.length > 0 && !accept) {
+	fail(`capes failed against this core: ${capeFailures.map((each) => `${each.name} (${each.result})`).join(", ")}; nothing was committed`);
+}
+
 step("copying the bundle in");
 const dist = join(repo, "dist");
 rmSync(dist, { recursive: true, force: true });
@@ -65,6 +79,7 @@ if (!run("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund"], r
 const record = {
 	core: { origin: coreUrl, commit, id: core.id, version: core.version },
 	tests,
+	...(capeTests ? { capeTests } : {}),
 	node: ">=24",
 };
 writeFileSync(join(repo, "bundle.json"), `${JSON.stringify(record, null, "\t")}\n`);
@@ -81,7 +96,52 @@ if (args.includes("--no-commit")) {
 	process.exit(0);
 }
 if (!run("git", ["add", "--", "dist", "bundle.json", "package.json", "package-lock.json"], repo)) fail("staging the bundle failed");
-const failed = Object.entries(tests).filter(([, result]) => result === "failed").map(([name]) => name);
+const failed = [
+	...Object.entries(tests).filter(([, result]) => result === "failed").map(([name]) => name),
+	...capeFailures.map((each) => each.name),
+];
 const message = `${summary}${failed.length ? `\n\nTests failed and were accepted: ${failed.join(", ")}` : ""}`;
 if (!run("git", ["commit", "-q", "-m", message], repo)) fail("committing the bundle failed");
 console.log(`\n${summary}, committed`);
+
+/**
+ * Clones each cape at its trunk's head beside core, then runs its install, its typecheck and its tests against the core just built,
+ * as each cape's own CI does (`pass --test <id>` with core's CLI). A step that fails is the cape's result; later steps are skipped.
+ */
+function testCapes(capes) {
+	if (!Array.isArray(capes) || capes.length === 0) fail("--capes names no capes");
+	const names = new Set();
+	const results = [];
+	for (const cape of capes) {
+		const { name, origin } = cape;
+		if (typeof name !== "string" || !/^[\w.-]+$/.test(name) || name === "nosedive-core") fail(`--capes: ${JSON.stringify(name)} is no cape repo name`);
+		if (names.has(name)) fail(`--capes names ${name} twice`);
+		names.add(name);
+		if (typeof origin !== "string" || !origin) fail(`--capes: ${name} has no origin`);
+		step(`cape ${name} from ${origin}`);
+		const dir = join(work, name);
+		const result = (outcome, commit = "", id = "") => {
+			results.push({ name, id, origin, private: cape.private === true, commit, result: outcome });
+			console.log(`bundle: cape ${name}${commit ? ` ${commit.slice(0, 7)}` : ""}: ${outcome}`);
+		};
+		if (!run("git", ["clone", "-q", origin, dir], work)) {
+			result("clone failed");
+			continue;
+		}
+		const commit = read("git", ["rev-parse", "HEAD"], dir);
+		const config = join(dir, ".nosedive", "config.yaml");
+		const configId = existsSync(config) ? /^id:\s*["']?([0-9a-f-]{36})/m.exec(readFileSync(config, "utf8"))?.[1] : undefined;
+		if (!configId) {
+			result("not seeded", commit);
+			continue;
+		}
+		const env = { NOSEDIVE_USER_DIR: join(work, `user-${name}`) };
+		const manifest = join(dir, "package.json");
+		const scripts = existsSync(manifest) ? (JSON.parse(readFileSync(manifest, "utf8")).scripts ?? {}) : {};
+		if (existsSync(join(dir, "package-lock.json")) && !run("npm", ["ci", "--no-audit", "--no-fund"], dir)) result("install failed", commit, configId);
+		else if (scripts.typecheck && !run("npm", ["run", "typecheck"], dir)) result("typecheck failed", commit, configId);
+		else if (!run(process.execPath, [join(coreDir, "dist", "cli.js"), "pass", "--test", configId], dir, env)) result("tests failed", commit, configId);
+		else result("passed", commit, configId);
+	}
+	return results;
+}

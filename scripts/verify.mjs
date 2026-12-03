@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks the committed bundle agrees with bundle.json: core's build is the one recorded, no cape is shipped, every recorded test
-// passed, and the CLI starts.
+// passed, every cape was tested against this core and passed (capes-gate-publish), and the CLI starts.
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,6 +19,18 @@ if (record.capes !== undefined) problems.push("bundle.json lists capes, but the 
 if (existsSync(join(repo, "dist", "capes"))) problems.push("dist/capes exists, but the bundle ships no capes");
 // A bundle made with --accept-test-failures can be kept, but never published (green-bundles-only).
 for (const [name, result] of Object.entries(record.tests)) if (result !== "passed") problems.push(`${name}'s tests ${result} when bundled`);
+// A bundle bundled with --no-capes tested no cape, so it may break any of them: it is never published (capes-gate-publish).
+if (!Array.isArray(record.capeTests) || record.capeTests.length === 0) problems.push("bundle.json records no cape tests: bundle it with --capes");
+else {
+	const seen = new Set();
+	for (const cape of record.capeTests) {
+		const name = typeof cape?.name === "string" ? cape.name : JSON.stringify(cape?.name);
+		if (seen.has(name)) problems.push(`bundle.json records cape ${name} twice`);
+		seen.add(name);
+		if (!/^[0-9a-f]{40}$/.test(String(cape?.commit))) problems.push(`cape ${name} has no tested commit`);
+		if (cape?.result !== "passed") problems.push(`cape ${name}: ${cape?.result ?? "no result"} against this core`);
+	}
+}
 // Run from no repo at all, as a fresh install would be.
 const help = spawnSync(process.execPath, [join(repo, "dist", "cli.js"), "help"], { cwd: tmpdir(), encoding: "utf8" });
 if (help.status !== 0 || !help.stdout.startsWith("Usage: nosedive [--at <target>] <action>")) problems.push(`the CLI does not start: ${help.stderr || help.stdout}`);
