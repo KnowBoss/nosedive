@@ -46,12 +46,12 @@ A bridge that already wore it keeps it: seed attaches it at the commit its core 
 
 ## What this repo is
 
-It publishes bundles and holds no source of its own. Each bundle is [nosedive-core](https://github.com/KnowBoss/nosedive-core), built at one commit and tested, with [bundle.json](bundle.json) naming that commit and how its tests went. No cape ships in it.
+It publishes bundles and holds no source of its own. Each bundle is [nosedive-core](https://github.com/KnowBoss/nosedive-core), built at one commit and tested, with [bundle.json](bundle.json) naming that commit and how its tests went. No cape ships in it, but `nosedive publish` in nosedive-dev tests every KnowBoss cape against it before it can publish: `bundle.json` records each cape's commit and result under `capeTests`, and a bundle where any of them did not pass is never published. Each public cape that passed ships as a repo doc in `repos/`, pinned at the commit that passed, so `nosedive pass --attach-cape <name>` wears it with nothing registered, and by default at exactly that commit.
 
 ## Making a release
 
-1. `npm run bundle -- --commit <core commit or branch>` typechecks core, then tests and builds it in a scratch directory, copies it into `dist/`, writes `bundle.json` and commits.
-2. Pushing that commit to `main` verifies it and publishes it as `nosedive@dev`.
+1. `nosedive publish`, run from nosedive-dev, runs `npm run bundle -- --commit <core commit or branch> --no-commit`, which typechecks core, then tests and builds it in a scratch directory and copies it into `dist/` with `bundle.json`. Publish then finds every KnowBoss cape repo, tests each against that core (install, typecheck, `pass --test`), writes each result into `bundle.json` under `capeTests` and a pinned repo doc for each public one into `repos/`, packs the package and wears every packaged cape by name in a fresh hero, and only then commits. Any failure commits nothing.
+2. Pushing that commit to `main` verifies it, refusing any failed or missing cape result, and publishes it as `nosedive@dev`.
 3. `nosedive promote [<dev version>]`, run from nosedive-dev, makes a published dev build `latest`, once an agent-run demo of core passes; it then pushes the new cast and release notes to `docs/`, which is what [nosedive.dev](https://nosedive.dev) shows. A push that touches only `docs/` publishes no dev build.
 
 The legacy CLI's source is on the [`legacy`](https://github.com/KnowBoss/nosedive/tree/legacy) branch.
