@@ -19,8 +19,8 @@ if (record.capes !== undefined) problems.push("bundle.json lists capes, but the 
 if (existsSync(join(repo, "dist", "capes"))) problems.push("dist/capes exists, but the bundle ships no capes");
 // A bundle made with --accept-test-failures can be kept, but never published (green-bundles-only).
 for (const [name, result] of Object.entries(record.tests)) if (result !== "passed") problems.push(`${name}'s tests ${result} when bundled`);
-// A bundle bundled with --no-capes tested no cape, so it may break any of them: it is never published (capes-gate-publish).
-if (!Array.isArray(record.capeTests) || record.capeTests.length === 0) problems.push("bundle.json records no cape tests: bundle it with --capes");
+// A bundle no cape was tested against may break any of them: it is never published (capes-gate-publish).
+if (!Array.isArray(record.capeTests) || record.capeTests.length === 0) problems.push("bundle.json records no cape tests: publish it with `nosedive publish` from nosedive-dev");
 else {
 	const seen = new Set();
 	for (const cape of record.capeTests) {
