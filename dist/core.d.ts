@@ -87,6 +87,7 @@ export { i01a1b453a16c799bb9ce20fad1a9075b } from "../src/i01a1b453a16c799bb9ce2
 export { i01a1bd8370eb761d998cc4d957a14cfd } from "../src/i01a1bd8370eb761d998cc4d957a14cfd.ts";
 export { i01a1ffce2ea27db19c84f1fec56c9a3d } from "../src/i01a1ffce2ea27db19c84f1fec56c9a3d.ts";
 export { i01a204bc1c1c7395b331c57a3a342b05 } from "../src/i01a204bc1c1c7395b331c57a3a342b05.ts";
+export { i01a239d0660d7844a909331aa1c6bded } from "../src/i01a239d0660d7844a909331aa1c6bded.ts";
 export { kingsmetal } from "../src/i01a1335483aa776cb84df698b04adc06.ts";
 export { insideWorkspace } from "../src/i01a1335485c67c95b7efdf2f0e03cfd6.ts";
 export { usageDescription, uncanonicalDocs, namedExports, kindVersion, schemaDigest, dropWhenOf, dropWhenSlips, onTrunk } from "../src/i01a1335487e477549d84a6fc2c901bf6.ts";
@@ -112,6 +113,7 @@ export { LEGACY_CAPES } from "../src/i01a1b14c48f277e79466d8ed690da136.ts";
 export { capeMigrations, pendingCapeMigrations } from "../src/i01a1b30d4b537775a4e1260cd7fb9067.ts";
 export { changed, stateOf, stateWas, allCapes, discardMinted, gateEdit, gateDrop } from "../src/i01a1b453a16c799bb9ce20fad1a9075b.ts";
 export { NOSEDIVE_COMMITTER, commitPlan, describeRefusal, fetchExact, ownedRange, replay, stampRange, snapshot, commitOffside, docAt } from "../src/i01a1ffce2ea27db19c84f1fec56c9a3d.ts";
+export { packagedReposDir, findPackagedRepo } from "../src/i01a239d0660d7844a909331aa1c6bded.ts";
 export { keyedMeta } from "../src/i4566acc2e53a5c9cb2f745468d21fa5b.ts";
 export { sectionPath, writeSection, readSection } from "../src/i794ab6e0060f5ede8b0148203fe6df81.ts";
 export { heroOf, reposOf, dockPath, dockAt } from "../src/i9dfd0b735ec95af1948f2b3311749c52.ts";
@@ -139,4 +141,5 @@ export type { HeroDoc, FeatTree, FeatWalk } from "../src/i01a1901e263b7209a4b5f3
 export type { LocalCape } from "../src/i01a1934563e77ed886f06d04416385ef.ts";
 export type { DocState, Touched } from "../src/i01a1b453a16c799bb9ce20fad1a9075b.ts";
 export type { Sha, RemoteUpdate, LocalMove, Head, Step, LocalStep, Plan, Refusal, Outcome } from "../src/i01a1ffce2ea27db19c84f1fec56c9a3d.ts";
+export type { PackagedRepo } from "../src/i01a239d0660d7844a909331aa1c6bded.ts";
 export type { RepoDoc } from "../src/i9dfd0b735ec95af1948f2b3311749c52.ts";

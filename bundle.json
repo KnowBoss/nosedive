@@ -1,12 +1,78 @@
 {
 	"core": {
 		"origin": "https://github.com/KnowBoss/nosedive-core.git",
-		"commit": "c240c355dd56146b8edd258239b6cc6108b00220",
-		"id": "524cc9e9-d6e7-50a6-9f32-9d541531231d",
-		"version": "2026.11.30-1796059809108"
+		"commit": "b1ae3aa2e6c7c118428db367af42f3f12c1c576b",
+		"id": "ba28cc3f-501a-5dbb-b83c-24f7e90cee49",
+		"version": "2026.12.3-1796338201842"
 	},
 	"tests": {
 		"nosedive-core": "passed"
 	},
+	"capeTests": [
+		{
+			"name": "nosedive-example-cape",
+			"origin": "https://github.com/KnowBoss/nosedive-example-cape.git",
+			"private": false,
+			"id": "01a18548-5614-7a09-b69a-a045915ecbef",
+			"commit": "3edde5ad41522372519ad014fa666e332c9d5670",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-helm",
+			"origin": "git@github.com:KnowBoss/nosedive-helm.git",
+			"private": true,
+			"id": "01a1525c-ad15-72d7-8891-01c59081baba",
+			"commit": "79f3323df7657d0aac94029d4a17f650e0c0ed5e",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-helm-admin",
+			"origin": "git@github.com:KnowBoss/nosedive-helm-admin.git",
+			"private": true,
+			"id": "01a2345b-f202-7948-9702-70d796a13ed4",
+			"commit": "d654999f97b4b9d54ed25a7b965e8e723d3ab824",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-helm-ui",
+			"origin": "git@github.com:KnowBoss/nosedive-helm-ui.git",
+			"private": true,
+			"id": "01a224bd-4f1a-7764-8dd8-e79226c63416",
+			"commit": "60e677df25fb8d462e008307f3285b31c89e2f2f",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-katy",
+			"origin": "git@github.com:KnowBoss/nosedive-katy.git",
+			"private": true,
+			"id": "01a1dbb1-eeb7-75f2-bda8-bbb0beb8eac1",
+			"commit": "e417955ba6bc881097fb5a36c55086ba4157d3eb",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-legacy",
+			"origin": "https://github.com/KnowBoss/nosedive-legacy.git",
+			"private": false,
+			"id": "01a1b128-2c08-790f-80f4-e2c40a98bfcc",
+			"commit": "040c415cd2ce2bf14c9684b05eea8316c081c4a6",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-spec",
+			"origin": "git@github.com:KnowBoss/nosedive-spec.git",
+			"private": true,
+			"id": "01a19338-b53b-7891-9ed8-978a581608df",
+			"commit": "af765b99f8356530e9edb70dbcb6f9422a900658",
+			"result": "passed"
+		},
+		{
+			"name": "nosedive-work",
+			"origin": "https://github.com/KnowBoss/nosedive-work.git",
+			"private": false,
+			"id": "01a15bb1-da9e-7d2d-aa82-5ee97257adc6",
+			"commit": "1babb4265b097d13cb44bb2fcd66bb64fed543ee",
+			"result": "passed"
+		}
+	],
 	"node": ">=24"
 }
