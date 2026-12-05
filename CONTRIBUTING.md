@@ -17,7 +17,6 @@ CI runs `npm run verify` and `npm pack --dry-run` on every pull request.
 - [nosedive-demo-hero](https://github.com/KnowBoss/nosedive-demo-hero): An example nosedive ship: uses the example cape and the work cape, and works the example base
 - [nosedive-example-cape](https://github.com/KnowBoss/nosedive-example-cape): An example nosedive cape: the smallest repo that extends nosedive with an action of its own
 - [nosedive-legacy](https://github.com/KnowBoss/nosedive-legacy): Legacy nosedive's test, hydrate-repo.workspace, dehydrate-repo.workspace and record.gate as a cape, for heroes migrated to core
-- [nosedive-sandbox](https://github.com/KnowBoss/nosedive-sandbox)
 - [nosedive-spec](https://github.com/KnowBoss/nosedive-spec): nosedive's spec cape: question and decision kinds, and the gates that ask, answer, decide and supersede
 - [nosedive-work](https://github.com/KnowBoss/nosedive-work): nosedive's work loop as a cape: feats, dives, jump, pack, bail, land, merge
 <!-- END repos -->
