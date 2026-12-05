@@ -59,10 +59,10 @@
 		},
 		{
 			"name": "nosedive-spec",
-			"origin": "git@github.com:KnowBoss/nosedive-spec.git",
-			"private": true,
+			"origin": "https://github.com/KnowBoss/nosedive-spec.git",
+			"private": false,
 			"id": "01a19338-b53b-7891-9ed8-978a581608df",
-			"commit": "af765b99f8356530e9edb70dbcb6f9422a900658",
+			"commit": "acb7e016dff23eddaae435263b9420226ff98b5a",
 			"result": "passed"
 		},
 		{
