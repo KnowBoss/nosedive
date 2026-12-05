@@ -7,11 +7,9 @@ Turns a plain notes repo into a hero: one repo that holds the plan and the knowl
 Needs Node.js 24 or later and git.
 
 ```sh
-npm install --global nosedive@dev
+npm install --global nosedive
 nosedive help
 ```
-
-`nosedive@latest` is still the legacy CLI until a bundle is promoted.
 
 ## What you get
 
