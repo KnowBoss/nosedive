@@ -32,6 +32,10 @@ jobs:
         run: npm install -g npm@11.5.1
       - name: Verify the bundle
         run: npm run verify
+      - name: Install esbuild, which builds capes
+        run: npm ci
+      - name: Walk MAKING-A-CAPE.md with the bundled core
+        run: npm run check:guide
       - name: Stamp the dev version
         run: |
           set -euo pipefail

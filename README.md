@@ -26,6 +26,8 @@ Run `nosedive <command> --help` to learn one.
 
 ## Adding commands with a cape
 
+To write your own cape, follow [Making a cape](MAKING-A-CAPE.md): it builds a cape with one action and wears it from a hero, and every publish runs its steps.
+
 Any other command comes from a cape: a repo of actions, docs and kinds that a bridge wears. A fresh bridge wears none. To attach one:
 
 ```sh
