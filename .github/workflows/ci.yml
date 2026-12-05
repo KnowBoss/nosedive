@@ -16,5 +16,9 @@ jobs:
           node-version: 24
       - name: Verify the bundle
         run: npm run verify
+      - name: Install esbuild, which builds capes
+        run: npm ci
+      - name: Walk MAKING-A-CAPE.md with the bundled core
+        run: npm run check:guide
       - name: Pack it as npm would
         run: npm pack --dry-run

@@ -31,14 +31,16 @@
 	"files": [
 		"dist",
 		"repos",
-		"bundle.json"
+		"bundle.json",
+		"skills"
 	],
 	"engines": {
 		"node": ">=24"
 	},
 	"scripts": {
 		"bundle": "node scripts/bundle.mjs",
-		"verify": "node scripts/verify.mjs"
+		"verify": "node scripts/verify.mjs",
+		"check:guide": "node scripts/cape-guide.mjs"
 	},
 	"dependencies": {
 		"esbuild": "0.25.12"

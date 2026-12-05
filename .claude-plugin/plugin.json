@@ -1,0 +1,8 @@
+{
+  "name": "nosedive",
+  "description": "nosedive's agent skills: orchestrate becomes katy, wears nosedive's helm and orchestrates a hero",
+  "author": { "name": "KnowBoss" },
+  "homepage": "https://nosedive.dev",
+  "repository": "https://github.com/KnowBoss/nosedive",
+  "license": "MIT"
+}
