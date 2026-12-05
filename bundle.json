@@ -1,28 +1,20 @@
 {
 	"core": {
 		"origin": "https://github.com/KnowBoss/nosedive-core.git",
-		"commit": "b1ae3aa2e6c7c118428db367af42f3f12c1c576b",
-		"id": "ba28cc3f-501a-5dbb-b83c-24f7e90cee49",
-		"version": "2026.12.3-1796338201842"
+		"commit": "83bd9968896cdbafa513750144da331218096bfb",
+		"id": "9315ad3b-7eaf-514d-a5d9-07fd025ea6c2",
+		"version": "2026.12.5-1796472437107"
 	},
 	"tests": {
 		"nosedive-core": "passed"
 	},
 	"capeTests": [
 		{
-			"name": "nosedive-example-cape",
-			"origin": "https://github.com/KnowBoss/nosedive-example-cape.git",
-			"private": false,
-			"id": "01a18548-5614-7a09-b69a-a045915ecbef",
-			"commit": "3edde5ad41522372519ad014fa666e332c9d5670",
-			"result": "passed"
-		},
-		{
 			"name": "nosedive-helm",
 			"origin": "git@github.com:KnowBoss/nosedive-helm.git",
 			"private": true,
 			"id": "01a1525c-ad15-72d7-8891-01c59081baba",
-			"commit": "79f3323df7657d0aac94029d4a17f650e0c0ed5e",
+			"commit": "6fd8191544290b6c1393c8e423b11d9207701bac",
 			"result": "passed"
 		},
 		{
@@ -38,7 +30,7 @@
 			"origin": "git@github.com:KnowBoss/nosedive-helm-ui.git",
 			"private": true,
 			"id": "01a224bd-4f1a-7764-8dd8-e79226c63416",
-			"commit": "60e677df25fb8d462e008307f3285b31c89e2f2f",
+			"commit": "f3aa356411083b20f234ae696cb1b4f03244c87e",
 			"result": "passed"
 		},
 		{

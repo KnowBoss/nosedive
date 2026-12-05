@@ -111,7 +111,7 @@ export { UNSAID_DONE_WHEN } from "../src/i01a19f0c888e79b7ae2866e1e45a7493.ts";
 export { INSTRUCTION_FILES, SURFACE_BEGIN, SURFACE_END, surfaceDigest, packageVersion, stampVersion, hasSurface, FENCE_LINE, DROPPED_LINE, ownChange, surfaceDrift } from "../src/i01a19f5c60f879c28541aa6759d2b221.ts";
 export { LEGACY_CAPES } from "../src/i01a1b14c48f277e79466d8ed690da136.ts";
 export { capeMigrations, pendingCapeMigrations } from "../src/i01a1b30d4b537775a4e1260cd7fb9067.ts";
-export { changed, stateOf, stateWas, allCapes, discardMinted, gateEdit, gateDrop } from "../src/i01a1b453a16c799bb9ce20fad1a9075b.ts";
+export { changed, stateOf, stateWas, allCapes, discardMinted, gateEdit, gateDrop, HookGateError, runHookGates } from "../src/i01a1b453a16c799bb9ce20fad1a9075b.ts";
 export { NOSEDIVE_COMMITTER, commitPlan, describeRefusal, fetchExact, ownedRange, replay, stampRange, snapshot, commitOffside, docAt } from "../src/i01a1ffce2ea27db19c84f1fec56c9a3d.ts";
 export { packagedReposDir, findPackagedRepo } from "../src/i01a239d0660d7844a909331aa1c6bded.ts";
 export { keyedMeta } from "../src/i4566acc2e53a5c9cb2f745468d21fa5b.ts";
