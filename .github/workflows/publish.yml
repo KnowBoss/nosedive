@@ -1,6 +1,6 @@
 name: Publish
 
-# Push to main -> the committed bundle, verified, published as a dev build (yyyy.m.d-utcmillis, npm tag "dev"). A push that touches only docs/ is skipped.
+# Push to main -> the committed bundle, verified, published as a dev build (yyyy.m.d-utcmillis, npm tag "dev"). A push that touches only docs/ or CONTRIBUTING.md is skipped.
 # Nothing here moves "latest": `nosedive promote`, in nosedive-dev, tags a dev build latest from the pilot's machine once a demo of it has passed.
 # Auth is npm trusted publishing (OIDC): KnowBoss/nosedive, this file, no environment, publish allowed.
 on:
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths-ignore:
       - docs/**
+      - CONTRIBUTING.md
 
 permissions:
   contents: read

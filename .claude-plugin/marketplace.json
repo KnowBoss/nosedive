@@ -1,0 +1,12 @@
+{
+  "name": "nosedive",
+  "description": "nosedive's agent skills for Claude Code",
+  "owner": { "name": "KnowBoss" },
+  "plugins": [
+    {
+      "name": "nosedive",
+      "source": "./",
+      "description": "Become katy: bootstrap a repo for nosedive's helm and orchestrate its hero"
+    }
+  ]
+}

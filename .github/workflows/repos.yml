@@ -1,0 +1,40 @@
+name: Repos
+
+# Keeps CONTRIBUTING.md's list of KnowBoss's public nosedive-* repos current. A push made with GITHUB_TOKEN starts no other
+# workflow, and publish.yml ignores CONTRIBUTING.md anyway, so a rewrite publishes nothing.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/repos.mjs
+      - .github/workflows/repos.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repos
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Rewrite the list
+        run: node scripts/repos.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit it if it changed
+        run: |
+          git diff --quiet -- CONTRIBUTING.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898319+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the list of public nosedive repos" -- CONTRIBUTING.md
+          git push

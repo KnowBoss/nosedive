@@ -31,7 +31,8 @@
 	"files": [
 		"dist",
 		"repos",
-		"bundle.json"
+		"bundle.json",
+		"skills"
 	],
 	"engines": {
 		"node": ">=24"
