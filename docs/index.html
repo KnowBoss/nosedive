@@ -3,17 +3,17 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Nosedive: intentional velocity</title>
+		<title>Nosedive — do it by the book</title>
 		<meta
 			name="description"
-			content="Turns a plain notes repo into a bridge: one repo that holds the plan and drives agentic work across your other repos."
+			content="Turn a notes repo into a nosedive hero that holds the plan and knowledge base for work across your repos."
 		/>
 		<link rel="icon" href="assets/nosedive-logo-circle.png" />
 		<link rel="stylesheet" href="assets/asciinema-player.css" />
-		<meta property="og:title" content="Nosedive: intentional velocity" />
+		<meta property="og:title" content="Nosedive — do it by the book" />
 		<meta
 			property="og:description"
-			content="Turns a plain notes repo into a bridge: one repo that holds the plan and drives agentic work across your other repos."
+			content="Turn a notes repo into a nosedive hero that holds the plan and knowledge base for work across your repos."
 		/>
 		<meta property="og:image" content="https://nosedive.dev/assets/nosedive-logo-circle.png" />
 		<meta name="twitter:card" content="summary" />
@@ -152,15 +152,12 @@
 			<header>
 				<img src="assets/nosedive-logo-circle.png" alt="Nosedive logo" width="104" height="104" />
 				<h1>Nosedive</h1>
-				<p class="tagline">note input, know output</p>
+				<p class="tagline">do it by the book</p>
 			</header>
 
 			<p class="lede">
-				Nosedive turns a plain notes repo into a
-				<a href="https://github.com/KnowBoss/nosedive/blob/legacy/kb/00000000-0000-79ef-b942-3b52824471f3.md"
-					><strong>bridge</strong></a
-				> -- one notes repo that
-				holds the plan and a knowledge base of docs, and can check out your other repos to work on.
+				Nosedive turns a plain notes repo into a <strong>hero</strong> that holds the plan
+				and knowledge base. It can check out your other repos so you can work on them.
 			</p>
 
 			<pre><code>npm install --global nosedive # needs Node 24+ and git</code></pre>
@@ -169,9 +166,12 @@
 				The package is nosedive's core: <code>crud</code> (read, mint and edit docs),
 				<code>dock</code> (check a repo out), <code>mint</code> (new ids), <code>next</code>
 				(what is left to do), <code>pass</code> (send a doc through its gates) and
-				<code>seed</code> (make a repo a bridge). Further commands come from a cape, a repo a
-				bridge wears: register its repo with <code>nosedive crud core:repo</code>, then
-				<code>nosedive pass --attach-cape &lt;repo id&gt; --ref &lt;ref&gt;</code>.
+				<code>seed</code> (set up a hero).
+			</p>
+			<p>
+				<a href="https://github.com/KnowBoss/nosedive#adding-commands-with-a-cape">Capes</a>
+				add commands. Attach a cape listed in the package by name, for example with
+				<code>nosedive pass --attach-cape nosedive-work</code>.
 			</p>
 
 			<!-- The cast and the block below are written by `nosedive promote` (nosedive-dev) when it makes a build latest. -->
@@ -186,7 +186,6 @@
 			<div class="cta">
 				<a class="primary" href="https://github.com/KnowBoss/nosedive">GitHub</a>
 				<a href="https://www.npmjs.com/package/nosedive">npm</a>
-				<a href="https://github.com/KnowBoss/nosedive/blob/legacy/COMMANDS.md">Commands</a>
 			</div>
 
 			<footer>
