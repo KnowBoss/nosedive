@@ -60,6 +60,13 @@ npx skills add KnowBoss/nosedive
 or in Claude Code as a plugin: `/plugin marketplace add KnowBoss/nosedive`, then `/plugin install nosedive@nosedive`.
 The npm package ships `skills/` too.
 
+More skills for working with nosedive, such as braindump (hand work on to the next agent, in any harness) and moot (put
+a question to the hero's council), live in [KnowBoss/skills](https://github.com/KnowBoss/skills):
+
+```sh
+npx skills add KnowBoss/skills
+```
+
 `npx skills add` installs at user level: each skill once in `~/.agents/skills/<name>/`, linked into every agent's own
 folder, so a skill works in any repo and any harness. Keep your own skills the same way, then link each into the agents
 you use (a symlink, or a junction on Windows):
