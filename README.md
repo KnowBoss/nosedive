@@ -24,6 +24,15 @@ The package is nosedive's core, and nothing else. In a git repo, `nosedive seed`
 
 Run `nosedive <command> --help` to learn one.
 
+## One user, one hero clone
+
+nosedive is a single-tenant tool for now. It keeps its data in your home directory, under `~/.nosedive` (or
+`NOSEDIVE_USER_DIR` when that is set), and it expects you to work from one git clone of your hero repo on your machine.
+Running two clones of different heroes side by side is not supported.
+
+To work in another hero, dock it from the hero you already use instead of cloning it again: `nosedive dock` checks it
+out under `~/.nosedive/docks/`.
+
 ## Adding commands with a cape
 
 To write your own cape, follow [Making a cape](MAKING-A-CAPE.md): it builds a cape with one action and wears it from a hero, and every publish runs its steps.
