@@ -1,6 +1,7 @@
 name: Publish
 
-# Push to main -> the committed bundle, verified, published as a dev build (yyyy.m.d-utcmillis, npm tag "dev"). A push that touches only docs/, CONTRIBUTING.md or README.md is skipped.
+# A push to main publishes the verified bundle as a dev build (yyyy.m.d-utcmillis, npm tag "dev").
+# Documentation and release tooling alone do not cut a build.
 # README.md ships in the package, so a README-only change reaches npm with the next real build rather than cutting one of its own.
 # Nothing here moves "latest": `nosedive promote`, in nosedive-dev, tags a dev build latest from the pilot's machine once a demo of it has passed.
 # Auth is npm trusted publishing (OIDC): KnowBoss/nosedive, this file, no environment, publish allowed.
@@ -11,6 +12,10 @@ on:
       - docs/**
       - CONTRIBUTING.md
       - README.md
+      - .github/workflows/**
+      - scripts/bundle.mjs
+      - scripts/core-smoke.mjs
+      - scripts/core-smoke.test.mjs
 
 permissions:
   contents: read

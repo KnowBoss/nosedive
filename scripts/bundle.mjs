@@ -1,19 +1,21 @@
 #!/usr/bin/env node
 // Bundles nosedive for npm: core built at a commit, typechecked and tested, into dist/, with bundle.json naming its source commit; then
 // commits them. No cape is bundled: a hero attaches one from its repo.
-// Usage: node scripts/bundle.mjs [--core <git url or path>] [--commit <ref>] [--accept-test-failures] [--no-commit]
+// Usage: node scripts/bundle.mjs [--core <git url or path>] [--commit <ref>] [--core-smoke | --accept-test-failures] [--no-commit]
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { CORE_ORIGIN, waitForCoreSmoke } from "./core-smoke.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
-const coreUrl = option("--core", "https://github.com/KnowBoss/nosedive-core.git");
+const coreUrl = option("--core", CORE_ORIGIN);
 const ref = option("--commit", "main");
 const accept = args.includes("--accept-test-failures");
+const requireSmoke = args.includes("--core-smoke");
 
 const run = (command, argv, cwd, env = {}) =>
 	spawnSync(command, argv, { cwd, stdio: "inherit", shell: process.platform === "win32" && command === "npm", env: { ...process.env, ...env } }).status === 0;
@@ -24,6 +26,7 @@ const fail = (what) => {
 };
 const step = (text) => console.log(`\nbundle: ${text}`);
 
+if (requireSmoke && (coreUrl !== CORE_ORIGIN || accept)) fail("--core-smoke requires KnowBoss/nosedive-core and cannot accept test failures");
 const work = mkdtempSync(join(tmpdir(), "nosedive-bundle-"));
 const user = join(work, "user");
 const coreDir = join(work, "core");
@@ -32,6 +35,18 @@ step(`core from ${coreUrl} at ${ref}`);
 if (!run("git", ["clone", "-q", coreUrl, coreDir], work)) fail("cloning core failed");
 const commit = read("git", ["rev-parse", "--verify", "-q", `origin/${ref}^{commit}`], coreDir) || read("git", ["rev-parse", "--verify", "-q", `${ref}^{commit}`], coreDir);
 if (!commit) fail(`core has no ref ${ref}`);
+let coreSmoke;
+if (requireSmoke) {
+	try {
+		if (!run("git", ["merge-base", "--is-ancestor", commit, "refs/remotes/origin/main"], coreDir)) {
+			throw new Error(`core ${commit.slice(0, 7)} is outside KnowBoss/nosedive-core main`);
+		}
+		coreSmoke = await waitForCoreSmoke(commit, step);
+	} catch (error) {
+		rmSync(work, { recursive: true, force: true });
+		fail(error.message);
+	}
+}
 if (!run("git", ["checkout", "-q", "--detach", commit], coreDir)) fail("checking core out failed");
 if (!run("npm", ["ci", "--no-audit", "--no-fund"], coreDir)) fail("installing core failed");
 // core's suite passes with type errors, so this is what keeps them out of a bundle; --accept-test-failures does not cover it.
@@ -39,9 +54,13 @@ step("core's typecheck");
 if (!run("npm", ["run", "typecheck"], coreDir)) fail("core's typecheck failed");
 
 const tests = {};
-step("core's tests");
-tests["nosedive-core"] = run("npm", ["test"], coreDir, { NOSEDIVE_USER_DIR: user }) ? "passed" : "failed";
-if (tests["nosedive-core"] === "failed" && !accept) fail("core's tests failed; rerun with --accept-test-failures to bundle anyway, which bundle.json records");
+if (coreSmoke) {
+	tests["nosedive-core-smoke"] = "passed";
+} else {
+	step("core's tests");
+	tests["nosedive-core"] = run("npm", ["test"], coreDir, { NOSEDIVE_USER_DIR: user }) ? "passed" : "failed";
+	if (tests["nosedive-core"] === "failed" && !accept) fail("core's tests failed; rerun with --accept-test-failures to bundle anyway, which bundle.json records");
+}
 step("building core");
 if (!run("npm", ["run", "build"], coreDir)) fail("building core failed");
 const core = await import(pathToFileURL(join(coreDir, "dist", "core.js")).href);
@@ -65,6 +84,7 @@ if (!run("npm", ["install", "--package-lock-only", "--no-audit", "--no-fund"], r
 const record = {
 	core: { origin: coreUrl, commit, id: core.id, version: core.version },
 	tests,
+	...(coreSmoke && { coreSmoke }),
 	node: ">=24",
 };
 writeFileSync(join(repo, "bundle.json"), `${JSON.stringify(record, null, "\t")}\n`);

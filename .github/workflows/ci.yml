@@ -14,6 +14,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: Test the Core smoke gate
+        run: node --test scripts/core-smoke.test.mjs
       - name: Verify the bundle
         run: npm run verify
       - name: Install esbuild, which builds capes
