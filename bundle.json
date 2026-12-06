@@ -1,20 +1,21 @@
 {
 	"core": {
 		"origin": "https://github.com/KnowBoss/nosedive-core.git",
-		"commit": "83bd9968896cdbafa513750144da331218096bfb",
-		"id": "9315ad3b-7eaf-514d-a5d9-07fd025ea6c2",
-		"version": "2026.12.5-1796472437107"
+		"commit": "c32e6aafe17beb5f05e2fb6d44a2671ead0bc514",
+		"id": "98fe5929-49dc-5ba8-9428-9755f81f8974",
+		"version": "2026.12.6-1796571750122"
 	},
 	"tests": {
-		"nosedive-core": "passed"
+		"nosedive-core-smoke": "passed"
 	},
+	"coreSmoke": "https://github.com/KnowBoss/nosedive-core/actions/runs/47668569767",
 	"capeTests": [
 		{
 			"name": "nosedive-helm",
 			"origin": "git@github.com:KnowBoss/nosedive-helm.git",
 			"private": true,
 			"id": "01a1525c-ad15-72d7-8891-01c59081baba",
-			"commit": "6fd8191544290b6c1393c8e423b11d9207701bac",
+			"commit": "49aaf160cf53967efc975d53fb9def2e8dcd185f",
 			"result": "passed"
 		},
 		{
@@ -30,7 +31,7 @@
 			"origin": "git@github.com:KnowBoss/nosedive-helm-ui.git",
 			"private": true,
 			"id": "01a224bd-4f1a-7764-8dd8-e79226c63416",
-			"commit": "f3aa356411083b20f234ae696cb1b4f03244c87e",
+			"commit": "eec55b3fa5e6a9b069e30dc70ff407308a85ad01",
 			"result": "passed"
 		},
 		{
@@ -38,7 +39,7 @@
 			"origin": "git@github.com:KnowBoss/nosedive-katy.git",
 			"private": true,
 			"id": "01a1dbb1-eeb7-75f2-bda8-bbb0beb8eac1",
-			"commit": "e417955ba6bc881097fb5a36c55086ba4157d3eb",
+			"commit": "526dc368adb7affc82134a8c60a642b514fa8043",
 			"result": "passed"
 		},
 		{
@@ -62,9 +63,17 @@
 			"origin": "https://github.com/KnowBoss/nosedive-work.git",
 			"private": false,
 			"id": "01a15bb1-da9e-7d2d-aa82-5ee97257adc6",
-			"commit": "1babb4265b097d13cb44bb2fcd66bb64fed543ee",
+			"commit": "e57d1aa361ddc7adda940bf028ce01f7401f91c6",
 			"result": "passed"
 		}
 	],
+	"skills": {
+		"origin": "https://github.com/KnowBoss/skills",
+		"commit": "e3e36940d23cc4033c1314ad63e550aa0e24db43",
+		"names": [
+			"braindump",
+			"moot"
+		]
+	},
 	"node": ">=24"
 }
