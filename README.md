@@ -55,40 +55,7 @@ A bridge that already wore it keeps it: seed attaches it at the commit its core 
 
 ## Agent skills
 
-`skills/` holds agent skills that drive nosedive. Tell a session "become katy" or "wear the helm" and
-[orchestrate](skills/orchestrate/SKILL.md) installs the latest nosedive (unless the machine runs its own build), seeds the
-repo it is in as a hero, attaches the helm cape and starts orchestrating. It works in a repo's main checkout, never a
-worktree. Helm is private for now, so the machine's git needs read access to KnowBoss/nosedive-helm.
-
-Install them into any agent (Claude Code, Codex, Cursor, Gemini CLI, Copilot and more):
-
-```sh
-npx skills add KnowBoss/nosedive
-```
-
-or in Claude Code as a plugin: `/plugin marketplace add KnowBoss/nosedive`, then `/plugin install nosedive@nosedive`.
-The npm package ships `skills/` too.
-
-More skills for working with nosedive, such as braindump (hand work on to the next agent, in any harness) and moot (put
-a question to the hero's council), live in [KnowBoss/skills](https://github.com/KnowBoss/skills):
-
-```sh
-npx skills add KnowBoss/skills
-```
-
-`npx skills add` installs at user level: each skill once in `~/.agents/skills/<name>/`, linked into every agent's own
-folder, so a skill works in any repo and any harness. Keep your own skills the same way, then link each into the agents
-you use (a symlink, or a junction on Windows):
-
-```sh
-mkdir -p ~/.agents/skills/my-skill   # write its SKILL.md there
-ln -s ~/.agents/skills/my-skill ~/.claude/skills/my-skill   # Claude Code
-ln -s ~/.agents/skills/my-skill ~/.codex/skills/my-skill    # Codex
-```
-
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\my-skill" -Target "$HOME\.agents\skills\my-skill"
-```
+See https://github.com/KnowBoss/skills.
 
 ## What this repo is
 
