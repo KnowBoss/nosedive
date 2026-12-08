@@ -1,12 +1,10 @@
 # Contributing to nosedive
 
 This repo publishes nosedive's npm package: bundles of [nosedive-core](https://github.com/KnowBoss/nosedive-core) that
-`nosedive publish` builds, tests and commits, plus the agent skills in [`skills/`](skills). Changes to nosedive itself
-belong in the repo that holds their source: core for the CLI and its free commands, and a cape's own repo for the
-commands it adds. Open an issue or a pull request there.
+`nosedive publish` builds, tests and commits. Changes to nosedive itself
+belong in the repo that holds their source, and are all driven via [dev](https://github.com/KnowBoss/nosedive-dev).
 
-Pull requests here are welcome for the skills, the README and the [nosedive.dev](https://nosedive.dev) pages in `docs/`.
-CI runs `npm run verify` and `npm pack --dry-run` on every pull request.
+Pull requests here are welcome the README and the [nosedive.dev](https://nosedive.dev) pages in `docs/`.
 
 ## nosedive's public repos
 
@@ -15,9 +13,7 @@ CI runs `npm run verify` and `npm pack --dry-run` on every pull request.
 - [nosedive-demo-backend](https://github.com/KnowBoss/nosedive-demo-backend)
 - [nosedive-demo-frontend](https://github.com/KnowBoss/nosedive-demo-frontend)
 - [nosedive-demo-hero](https://github.com/KnowBoss/nosedive-demo-hero): An example nosedive hero, used when promoting builds
-- [nosedive-legacy](https://github.com/KnowBoss/nosedive-legacy): Legacy nosedive's test, hydrate-repo.workspace, dehydrate-repo.workspace and record.gate as a cape, for heroes migrated to core
-- [nosedive-spec](https://github.com/KnowBoss/nosedive-spec): nosedive's spec cape: question and decision kinds, and the gates that ask, answer, decide and supersede
-- [nosedive-work](https://github.com/KnowBoss/nosedive-work): nosedive's work loop as a cape: feats, dives, jump, pack, bail, land, merge
+- [nosedive-legacy](https://github.com/KnowBoss/nosedive-legacy): The first nosedive cape, created with the core + capes repo split. Contains the original work loop, plus test, hydrate-repo.workspace, dehydrate-repo.workspace and record.gate
 <!-- END repos -->
 
 The list is rewritten weekly by [`.github/workflows/repos.yml`](.github/workflows/repos.yml) from KnowBoss's public
