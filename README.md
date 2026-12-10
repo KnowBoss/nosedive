@@ -64,3 +64,9 @@ It publishes bundles and holds no source of its own, apart from the agent skills
 3. `nosedive promote [<dev version>]`, run from nosedive-dev, makes a published dev build `latest`, once an agent-run demo of core passes; it then pushes the new cast and release notes to `docs/`, which is what [nosedive.dev](https://nosedive.dev) shows. A push that touches only `docs/` publishes no dev build.
 
 The legacy CLI's source is on the [`legacy`](https://github.com/KnowBoss/nosedive/tree/legacy) branch.
+
+## A note from [the creator](https://sycdan.github.io/)
+
+If Nosedive helps you beat me to market, save me a seat on the board. I'm smiling when I say it, and I mean it. I built Nosedive because I needed a way to manage context across agent harnesses. If that work gives your company a head start, I'd love to help shape what comes next.
+
+This is a personal request. The [MIT license](https://github.com/KnowBoss/nosedive/blob/main/LICENSE) applies whether or not you take me up on it.
